@@ -22,7 +22,7 @@ namespace Etch.OrchardCore.SEO.MetaTags
             }
 
             builder
-                .Add(T["Configuration"], configuration => configuration
+                .Add(T["Settings"], configuration => configuration
                     .Add(T["SEO"], settings => settings
                         .Add(T["Default Meta Tags"], T["Default Meta Tags"], layers => layers
                         .AddClass("metaTags").Id("metaTags")

@@ -62,7 +62,7 @@
         "OrchardCore.Flows",
         "OrchardCore.Indexing",
         "OrchardCore.Layers",
-        "OrchardCore.Search.Lucene",
+        "OrchardCore.Lucene",
         "OrchardCore.Lists",
         "OrchardCore.Markdown",
         "[js: configuration('Media_Module')]",
@@ -77,6 +77,8 @@
         "OrchardCore.Users",
         "OrchardCore.Users.Registration",
         "OrchardCore.Users.ResetPassword",
+        "CrestApps.OrchardCore.ContentTransfer",
+        "CrestApps.OrchardCore.ContentTransfer.OpenXml",
         "OrchardCore.Facebook",
         "OrchardCore.Facebook.Login",
         "OrchardCore.Widgets",
@@ -911,7 +913,7 @@
           "Description": "Anonymous role",
           "Permissions": [
             "ViewContent",
-            "QueryLuceneSearchIndex"
+            "QueryIndex_Search"
           ]
         }
       ]

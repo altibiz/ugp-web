@@ -22,13 +22,12 @@ namespace Etch.OrchardCore.Fields.Colour
             }
 
             builder
-                .Add(S["Configuration"], configuration => configuration
-                    .Add(S["Settings"], settings => settings
+                .Add(S["Settings"], settings => settings
                         .Add(S["Colours"], S["Colours"].PrefixPosition(), layers => layers
                         .AddClass("colours").Id("colours")
                             .Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = Constants.GroupId })
                             .LocalNav()
-                        )));
+                        ));
 
             return ValueTask.CompletedTask;
         }

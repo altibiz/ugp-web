@@ -23,7 +23,7 @@
 			<section>
 				<h1 class="fs-4">@T["Use another service to register"]</h1>
 				<hr />
-				<form asp-area="@UserConstants.Features.Users" asp-controller="Account" asp-action="ExternalLogin" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post" class="form-horizontal no-multisubmit">
+				<form asp-area="@UserConstants.Features.Users" asp-controller="ExternalAuthentications" asp-action="ExternalLogin" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post" class="form-horizontal no-multisubmit">
 					@foreach (var provider in loginProviders)
 					{
 						<button type="submit" class="btn btn-primary mb-1 w-100" name="provider" value="@provider.Name" title="@T["Register using your {0} account", provider.DisplayName]">@provider.DisplayName</button>

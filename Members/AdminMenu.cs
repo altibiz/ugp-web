@@ -49,11 +49,10 @@ namespace Members
                     .Add(S["Barkod generator i podaci za uplatu"], "11", childTwo => childTwo
                         .Url("~/uplata"))
                  , ["icon-class-fas", "icon-class-fa-coins"])
-                .Add(S["Configuration"], "0", rootView => rootView
+                .Add(S["Tools"], rootView => rootView
                 .Add(S["Import/Export"], S["Import/Export"].PrefixPosition(), rootView => rootView
                 .Add(S["Members Export"], "1", childTwo => childTwo
-                    .Action("Index", "MembersExport", new { area = "Members"})))
-                , ["icon-class-fas", "icon-class-fa-coins"]);
+                    .Action("Index", "MembersExport", new { area = "Members"}))));
 
             return ValueTask.CompletedTask;
         }

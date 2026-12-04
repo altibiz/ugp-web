@@ -25,7 +25,7 @@ namespace Etch.OrchardCore.SEO.RobotsTxt
             }
 
             builder
-                .Add(T["Configuration"], configuration => configuration
+                .Add(T["Settings"], configuration => configuration
                     .Add(T["SEO"], settings => settings
                         .Add(T["Robots.txt"], T["Robots.txt"], layers => layers
                         .AddClass("robots").Id("robots")

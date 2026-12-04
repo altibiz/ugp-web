@@ -203,13 +203,35 @@ namespace Members.Core
             var member = await GetUserMember(true);
             if (member == null) return new ContentValidateResult { Succeeded = false };
             member.AddToList(companyItem);
-            return await _contentManager.UpdateValidateAndCreateAsync(companyItem, VersionOptions.Draft);
+            return await UpdateValidateAndCreateAsync(companyItem, VersionOptions.Draft);
         }
 
         public async Task<ContentValidateResult> UpdateContentItem(ContentItem contentItem)
         {
             await _contentManager.UpdateAsync(contentItem);
-            return await _contentManager.ValidateAsync(contentItem);
+            var result = await _contentManager.ValidateAsync(contentItem);
+            if (!result.Succeeded)
+            {
+                // Since OrchardCore 3.0 a failed validation no longer cancels the session,
+                // so the invalid item would be saved at the end of the request.
+                await _session.CancelAsync();
+            }
+
+            return result;
+        }
+
+        private async Task<ContentValidateResult> UpdateValidateAndCreateAsync(ContentItem contentItem, VersionOptions options)
+        {
+            await _contentManager.UpdateAsync(contentItem);
+            var result = await _contentManager.ValidateAsync(contentItem);
+            if (!result.Succeeded)
+            {
+                await _session.CancelAsync();
+                return result;
+            }
+
+            await _contentManager.CreateAsync(contentItem, options);
+            return result;
         }
 
         public async Task<ContentValidateResult> CreateMemberDraft(ContentItem memberItem)
@@ -223,12 +245,12 @@ namespace Members.Core
                 member.User.UserIds = new[] { user.UserId };
             });
 
-            return await _contentManager.UpdateValidateAndCreateAsync(memberItem, VersionOptions.Draft);
+            return await UpdateValidateAndCreateAsync(memberItem, VersionOptions.Draft);
         }
 
         public async Task<ContentValidateResult> CreateNew(ContentItem memberItem, bool published = false)
         {
-            return await _contentManager.UpdateValidateAndCreateAsync(memberItem, published ? VersionOptions.Published : VersionOptions.Draft);
+            return await UpdateValidateAndCreateAsync(memberItem, published ? VersionOptions.Published : VersionOptions.Draft);
         }
 
         public async Task<ContentValidateResult> CreateOfferDraft(ContentItem offerItem, string parentContentItemId)
@@ -242,7 +264,7 @@ namespace Members.Core
                 offer.Company.ContentItemIds = [parentContentItem.ContentItemId];
             });
 
-            return await _contentManager.UpdateValidateAndCreateAsync(offerItem, VersionOptions.Draft);
+            return await UpdateValidateAndCreateAsync(offerItem, VersionOptions.Draft);
         }
 
         public async Task<List<ContentItem>> GetAllOffers()

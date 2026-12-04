@@ -14,12 +14,6 @@
   ],
   "steps": [
     {
-      "name": "feature",
-      "enable": [
-        "OrchardCore.Templates"
-      ]
-    },
-    {
       "name": "ContentDefinition",
       "ContentTypes": [
         {

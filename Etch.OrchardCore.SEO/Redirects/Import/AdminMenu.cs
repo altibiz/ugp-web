@@ -24,7 +24,7 @@ namespace Etch.OrchardCore.SEO.Redirects.Import
             }
 
             builder
-                .Add(T["Configuration"], configuration => configuration
+                .Add(T["Tools"], configuration => configuration
                     .Add(T["SEO"], settings => settings
                         .Add(T["Import Redirects"], T["Import Redirects"], layers => layers
                             .Action("Index", "AdminImportRedirects", new { area = "Etch.OrchardCore.SEO" })

@@ -4,11 +4,13 @@ using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Data.Migration;
+using OrchardCore.Environment.Shell;
 using OrchardCore.Flows.Models;
 using OrchardCore.Media.Settings;
 using OrchardCore.Recipes.Services;
-using OrchardCore.Search.Lucene.Model;
+using OrchardCore.Lucene.Model;
 using OrchardCore.Taxonomies.Settings;
+using System.Linq;
 using System.Threading.Tasks;
 using YesSql;
 
@@ -19,12 +21,15 @@ namespace OrchardCore.Themes.UgpTheme
         private readonly IContentDefinitionManager _contentDefinitionManager;
         private readonly ISession _session;
         private readonly IRecipeMigrator _migrator;
+        private readonly IShellFeaturesManager _shellFeaturesManager;
+        private bool _templatesChecked;
 
-        public Migrations(IContentDefinitionManager contentDefinitionManager, ISession session, IRecipeMigrator migrator)
+        public Migrations(IContentDefinitionManager contentDefinitionManager, ISession session, IRecipeMigrator migrator, IShellFeaturesManager shellFeaturesManager)
         {
             _contentDefinitionManager = contentDefinitionManager;
             _session = session;
             _migrator = migrator;
+            _shellFeaturesManager = shellFeaturesManager;
         }
 
         public async Task<int> Create()
@@ -203,6 +208,7 @@ namespace OrchardCore.Themes.UgpTheme
         // change, edit Migrations/landing-page.recipe.json and add a new UpdateFromN that runs it again.
         public async Task<int> UpdateFrom6()
         {
+            await EnsureTemplatesEnabledAsync();
             await _migrator.ExecuteAsync("landing-page.recipe.json", this);
 
             return 7;
@@ -211,9 +217,34 @@ namespace OrchardCore.Themes.UgpTheme
         // Registration buttons open in a new tab only for external links (allows on-page "#..." targets).
         public async Task<int> UpdateFrom7()
         {
+            await EnsureTemplatesEnabledAsync();
             await _migrator.ExecuteAsync("landing-page.recipe.json", this);
 
             return 8;
+        }
+
+        // landing-page.recipe.json needs the Templates feature. It used to enable it with a recipe
+        // "feature" step, but that rewrites the shell descriptor even when the feature is already on;
+        // running it twice in one migration pass (UpdateFrom6 + UpdateFrom7 on a fresh site) failed with
+        // "Invalid serial number for shell descriptor", rolling back every migration on each request.
+        private async Task EnsureTemplatesEnabledAsync()
+        {
+            if (_templatesChecked)
+            {
+                return;
+            }
+
+            _templatesChecked = true;
+
+            const string templatesFeatureId = "OrchardCore.Templates";
+            var enabled = await _shellFeaturesManager.GetEnabledFeaturesAsync();
+            if (enabled.Any(f => f.Id == templatesFeatureId))
+            {
+                return;
+            }
+
+            var templates = (await _shellFeaturesManager.GetAvailableFeaturesAsync()).Where(f => f.Id == templatesFeatureId);
+            await _shellFeaturesManager.EnableFeaturesAsync(templates, force: true);
         }
     }
 }

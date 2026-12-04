@@ -25,7 +25,7 @@ namespace Etch.OrchardCore.SEO.HostnameRedirects
             }
 
             builder
-                .Add(T["Configuration"], configuration => configuration
+                .Add(T["Settings"], configuration => configuration
                     .Add(T["SEO"], settings => settings
                         .Add(T["Hostname Redirects"], T["Hostname Redirects"], layers => layers
                             .Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = HostnameRedirectsSettingsDisplayDriver.GroupId })

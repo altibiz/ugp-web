@@ -42,12 +42,6 @@ namespace Members.Utils
                 builder.AppendHtmlLine(string.Join(", ", shapeMetadata.Alternates));
             }
 
-            if (shapeMetadata.BindingSources.Any())
-            {
-                builder.AppendHtml("Binding sources: ");
-                builder.AppendHtmlLine(string.Join(", ", shapeMetadata.BindingSources));
-            }
-
             if (shapeMetadata.Wrappers.Any())
             {
                 builder.AppendHtml("Wrappers: ");
