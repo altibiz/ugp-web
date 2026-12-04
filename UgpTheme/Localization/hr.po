@@ -293,6 +293,12 @@ msgctxt "UgpTheme.Views.Shared.ForgotPassword"
 msgid "Submit"
 msgstr "Pošalji"
 
+#. <label asp-for="UsernameOrEmail">@T["Email"]</label>
+#: UgpTheme\Views\ForgotPasswordFormIdentifier.cshtml:7
+msgctxt "UgpTheme.Views.ForgotPasswordFormIdentifier"
+msgid "Email"
+msgstr "Email ili OIB"
+
 
 #. @{ Html.RenderPartial("_Header", @T["Forgot password?"].Value); }
 #: OrchardCore.Users\Views\ResetPassword\ForgotPasswordConfirmation.cshtml:3

@@ -22,7 +22,8 @@ function interceptLogin(formId, userInputId, passInputId) {
 			contentType: "application/json; charset=utf-8",
 			context: $form,
 			success: function (usr) {
-				$('#' + userInputId).val(usr);
+				// Look the input up by name: OrchardCore prefixes names (e.g. ForgotPasswordForm.UsernameOrEmail), so name and id differ.
+				this.find('[name="' + userInputId + '"]').val(usr);
 				this.off('submit');
 				this.submit();
 			},
